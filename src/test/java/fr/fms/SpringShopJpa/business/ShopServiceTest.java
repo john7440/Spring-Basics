@@ -160,4 +160,25 @@ class ShopServiceTest {
         assertEquals(1, result.size());
         verify(categoryRepository).findAll();
     }
+
+    @Test
+    @DisplayName("getCategoryById() - should return category by id")
+    void getCategoryById_ShouldReturnCategoryById() {
+        when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));
+
+        Category result = shopService.getCategoryById(1L);
+
+        assertThat(result).isNotNull();
+        assertEquals("Informatique", result.getName());
+    }
+
+    @Test
+    @DisplayName("getCategoryById() - should return null when category not found")
+    void getCategoryById_shouldReturnNullWhenCategoryNotFound() {
+        when(categoryRepository.findById(1L)).thenReturn(Optional.empty());
+
+        Category result = shopService.getCategoryById(1L);
+
+        assertThat(result).isNull();
+    }
 }
