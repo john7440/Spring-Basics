@@ -13,6 +13,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Arrays;
@@ -49,7 +52,7 @@ public class ShopServiceTest {
 
     //---------------------------- tests for articles--------------------
     @Test
-    @DisplayName("should return all articles")
+    @DisplayName("should returns all articles")
     void shouldReturnAllArticles() {
         List<Article> articles = Arrays.asList(article);
 
@@ -59,6 +62,19 @@ public class ShopServiceTest {
 
         assertEquals(1, result.size());
         verify(articleRepository, times(1)).findAll();
+    }
+
+    @Test
+    @DisplayName("should returns articles by page")
+    void shouldReturnArticlesByPage() {
+        Page<Article> page = new PageImpl<>(List.of(article));
+
+        when(articleRepository.findAll(any(Pageable.class))).thenReturn(page);
+
+        Page<Article> result = shopService.getAllArticlesByPage(0,5);
+
+        assertEquals(1, result.getTotalElements());
+        verify(articleRepository).findAll(any(Pageable.class));
     }
 
 }
