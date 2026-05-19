@@ -133,4 +133,17 @@ class ShopServiceTest {
         assertThat(result).isFalse();
         verify(articleRepository, never()).deleteById(anyLong());
     }
+
+    @Test
+    @DisplayName("getArticlesByCategory() - should return articles by category")
+    void getArticlesByCategory_ShouldReturnArticlesByCategory() {
+        List<Article> articles = Arrays.asList(article);
+
+        when(articleRepository.findByCategoryId(1L)).thenReturn(articles);
+
+        List<Article> result = shopService.getArticlesByCategory(1L);
+
+        assertEquals(1, result.size());
+        verify(articleRepository).findByCategoryId(1L);
+    }
 }
