@@ -89,4 +89,13 @@ public class ShopServiceTest {
         assertThat(result).isNotNull();
         assertEquals("PC", result.getDescription());
     }
+
+    @Test
+    @DisplayName("should return null null when article is not found")
+    void shouldReturnNullWhenArticleIsNotFound() {
+        when(articleRepository.findById(1L)).thenReturn(Optional.empty());
+
+        Article result = shopService.getArticleById(1L);
+        assertThat(result).isNull();
+    }
 }
