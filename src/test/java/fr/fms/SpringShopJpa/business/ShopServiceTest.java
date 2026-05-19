@@ -122,4 +122,15 @@ class ShopServiceTest {
         assertThat(result).isTrue();
         verify(articleRepository).deleteById(1L);
     }
+
+    @Test
+    @DisplayName("deleteArticleById() - should not delete if the article not exists")
+    void deleteArticleById_ShouldNotDeleteArticleIfNotExists() {
+        when(articleRepository.existsById(1L)).thenReturn(false);
+
+        boolean result =  shopService.deleteArticleById(1L);
+
+        assertThat(result).isFalse();
+        verify(articleRepository, never()).deleteById(anyLong());
+    }
 }
