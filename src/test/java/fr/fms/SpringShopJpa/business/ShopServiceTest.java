@@ -27,7 +27,7 @@ import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
-public class ShopServiceTest {
+class ShopServiceTest {
 
     @Mock
     private CategoryRepository categoryRepository;
@@ -97,5 +97,18 @@ public class ShopServiceTest {
 
         Article result = shopService.getArticleById(1L);
         assertThat(result).isNull();
+    }
+
+    @Test
+    @DisplayName("should save an article")
+    void shouldSaveArticle() {
+        when(articleRepository.save(article)).thenReturn(article);
+
+        Article result = shopService.saveArticle(article);
+
+        assertThat(result).isNotNull();
+        assertEquals(article.getDescription(), result.getDescription());
+
+        verify(articleRepository).save(article);
     }
 }
