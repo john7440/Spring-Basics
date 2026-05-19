@@ -19,7 +19,9 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Arrays;
+import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
@@ -52,7 +54,7 @@ public class ShopServiceTest {
 
     //---------------------------- tests for articles--------------------
     @Test
-    @DisplayName("should returns all articles")
+    @DisplayName("should return all articles")
     void shouldReturnAllArticles() {
         List<Article> articles = Arrays.asList(article);
 
@@ -65,7 +67,7 @@ public class ShopServiceTest {
     }
 
     @Test
-    @DisplayName("should returns articles by page")
+    @DisplayName("should return articles by page")
     void shouldReturnArticlesByPage() {
         Page<Article> page = new PageImpl<>(List.of(article));
 
@@ -77,4 +79,14 @@ public class ShopServiceTest {
         verify(articleRepository).findAll(any(Pageable.class));
     }
 
+    @Test
+    @DisplayName("should return article by id")
+    void shouldReturnArticleById() {
+        when(articleRepository.findById(1L)).thenReturn(Optional.of(article));
+
+        Article result = shopService.getArticleById(1L);
+
+        assertThat(result).isNotNull();
+        assertEquals("PC", result.getDescription());
+    }
 }
