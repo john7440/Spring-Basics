@@ -181,4 +181,17 @@ class ShopServiceTest {
 
         assertThat(result).isNull();
     }
+
+    @Test
+    @DisplayName("saveCategory() - should save category")
+    void saveCategory_shouldSaveCategory() {
+        when(categoryRepository.save(category)).thenReturn(category);
+
+        Category result = shopService.saveCategory(category);
+
+        assertThat(result).isNotNull();
+        assertEquals("Informatique", result.getName());
+
+        verify(categoryRepository).save(category);
+    }
 }
