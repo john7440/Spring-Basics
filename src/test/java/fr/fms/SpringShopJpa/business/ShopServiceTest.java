@@ -194,4 +194,26 @@ class ShopServiceTest {
 
         verify(categoryRepository).save(category);
     }
+
+    @Test
+    @DisplayName("deleteCategory() - should delete category")
+    void deleteCategory_shouldDeleteCategory() {
+        when(categoryRepository.existsById(1L)).thenReturn(true);
+
+        boolean result = shopService.deleteCategoryById(1L);
+
+        assertThat(result).isTrue();
+        verify(categoryRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("deleteCategoryById() - should delete delete category if not exists")
+    void shouldNotDeleteCategoryIfNotExists() {
+        when(categoryRepository.existsById(1L)).thenReturn(false);
+
+        boolean result = shopService.deleteCategoryById(1L);
+
+        assertThat(result).isFalse();
+        verify(categoryRepository, never()).deleteById(anyLong());
+    }
 }
