@@ -54,8 +54,8 @@ class ShopServiceTest {
 
     //---------------------------- tests for articles--------------------
     @Test
-    @DisplayName("should return all articles")
-    void shouldReturnAllArticles() {
+    @DisplayName("getAllArticles() - should return all articles")
+    void getAllArticles_ShouldReturnAllArticles() {
         List<Article> articles = Arrays.asList(article);
 
         when(articleRepository.findAll()).thenReturn(articles);
@@ -67,8 +67,8 @@ class ShopServiceTest {
     }
 
     @Test
-    @DisplayName("should return articles by page")
-    void shouldReturnArticlesByPage() {
+    @DisplayName("getAllArticlesByPage() - should return articles by page")
+    void getAllArticlesByPage_ShouldReturnArticlesByPage() {
         Page<Article> page = new PageImpl<>(List.of(article));
 
         when(articleRepository.findAll(any(Pageable.class))).thenReturn(page);
@@ -80,8 +80,8 @@ class ShopServiceTest {
     }
 
     @Test
-    @DisplayName("should return article by id")
-    void shouldReturnArticleById() {
+    @DisplayName("getArticleById() - should return article by id if found")
+    void getArticleById_ShouldReturnArticleById() {
         when(articleRepository.findById(1L)).thenReturn(Optional.of(article));
 
         Article result = shopService.getArticleById(1L);
@@ -91,8 +91,8 @@ class ShopServiceTest {
     }
 
     @Test
-    @DisplayName("should return null null when article is not found")
-    void shouldReturnNullWhenArticleIsNotFound() {
+    @DisplayName("getArticleById() - should return null null when article is not found")
+    void getArticleById_ShouldReturnNullWhenArticleIsNotFound() {
         when(articleRepository.findById(1L)).thenReturn(Optional.empty());
 
         Article result = shopService.getArticleById(1L);
@@ -100,8 +100,8 @@ class ShopServiceTest {
     }
 
     @Test
-    @DisplayName("should save an article")
-    void shouldSaveArticle() {
+    @DisplayName("saveArticle() - should save an article when found")
+    void saveArticle_ShouldSaveArticle() {
         when(articleRepository.save(article)).thenReturn(article);
 
         Article result = shopService.saveArticle(article);
@@ -110,5 +110,16 @@ class ShopServiceTest {
         assertEquals(article.getDescription(), result.getDescription());
 
         verify(articleRepository).save(article);
+    }
+
+    @Test
+    @DisplayName("deleteArticleById() - should delete an article if id is provided")
+    void deleteArticleById_ShouldDeleteArticle() {
+        when(articleRepository.existsById(1L)).thenReturn(true);
+
+        boolean result =  shopService.deleteArticleById(1L);
+
+        assertThat(result).isTrue();
+        verify(articleRepository).deleteById(1L);
     }
 }
