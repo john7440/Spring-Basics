@@ -146,4 +146,18 @@ class ShopServiceTest {
         assertEquals(1, result.size());
         verify(articleRepository).findByCategoryId(1L);
     }
+
+    //---------------------tests for categories-----------------------------
+
+    @Test
+    @DisplayName("getAllCategories() - should return all categories")
+    void getAllCategories_ShouldReturnAllCategories() {
+        List<Category> categories = Arrays.asList(category);
+        when(categoryRepository.findAll()).thenReturn(categories);
+
+        List<Category> result = shopService.getAllCategories();
+
+        assertEquals(1, result.size());
+        verify(categoryRepository).findAll();
+    }
 }
