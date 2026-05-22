@@ -91,7 +91,7 @@ class ShopServiceTest {
     }
 
     @Test
-    @DisplayName("getArticleById() - should return null null when article is not found")
+    @DisplayName("getArticleById() - should return null when article is not found")
     void getArticleById_ShouldReturnNullWhenArticleIsNotFound() {
         when(articleRepository.findById(1L)).thenReturn(Optional.empty());
 

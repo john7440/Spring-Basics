@@ -9,5 +9,4 @@ class SpringShopJpaApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }
